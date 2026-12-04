@@ -429,14 +429,82 @@ def implementation(r, counters):
     for n, code, name, sid, sname in UCS:
         fig(r, f"{code.lower()}_7_sequence_data", f"{code} {name}, sequence diagram with view and data access layers (author {sid}).", max_height_cm=17)
     r.h(3, "4.3.3 UI Design")
-    r.p("The UI went from paper sketches during the Iteration 2 workshops to the working prototype below; the Figma mock-ups of each "
-        "student's use case are part of the Part 3 presentation. Each screen is derived from the SSD: every input message of the SSD "
-        "is one form, and every system response is one page or message.")
+    r.p("**UI progression.** Every screen of the four main use cases (15 screens) is shown at up to four levels of fidelity: (1) a "
+        "hand-drawn style sketch and (2) a grey wireframe, side by side; (3) the colour mock-up (HTML mock-ups, imported into Figma; link in "
+        "Readme.txt [Team: add the Figma link here.]); and (4) the working prototype, captured from the running ASP.NET Core MVC application. "
+        "The sketch and the wireframe were produced by simplifying the final screens (AI-assisted) to document the progression; they are not "
+        "earlier drafts. Each screen answers one or more messages of the use case's SSD: every input message is one form, and every system "
+        "response is one page or message.")
+    from PIL import Image, ImageChops, ImageDraw, ImageFont
+    prog_dir = PART2 / "docs" / "ui-progression"
+
+    def pair(sid):
+        """Sketch (left) and wireframe (right) in one picture, with labels."""
+        a_, b_ = (Image.open(prog_dir / f"{sid}_{m}.png").convert("RGB") for m in ("sketch", "wire"))
+        gap, bar = 40, 64
+        out = Image.new("RGB", (a_.width + gap + b_.width, bar + max(a_.height, b_.height)), "white")
+        out.paste(a_, (0, bar)); out.paste(b_, (a_.width + gap, bar))
+        d_ = ImageDraw.Draw(out)
+        try:
+            f_ = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 38)
+        except OSError:
+            f_ = ImageFont.load_default()
+        d_.text((10, 10), "1  Sketch", fill=(11, 61, 115), font=f_)
+        d_.text((a_.width + gap + 10, 10), "2  Wireframe", fill=(11, 61, 115), font=f_)
+        path_ = prog_dir / f"{sid}_pair.png"
+        out.save(path_)
+        return path_
+
+    def proto(shot, cap_css, sid):
+        """The prototype capture below the navigation bar, trimmed to its content, at the scale of the mock-up."""
+        im = Image.open(UI / f"{shot}.png").convert("RGB")
+        w, h = im.size
+        region = im.crop((0, 84, w, h - 100))
+        diff = ImageChops.difference(region, Image.new("RGB", region.size, (245, 248, 252))).convert("L").point(lambda v: 255 if v > 12 else 0)
+        bottom = (diff.getbbox() or (0, 0, w, region.height))[3]
+        crop_h = min(bottom + 30, int(cap_css * w / 1280), region.height)
+        path_ = prog_dir / f"{sid}_prototype.png"
+        region.crop((0, 0, w, crop_h)).save(path_)
+        return path_
+
+    # id, title, SSD message(s), prototype capture (None if the state was not captured), cap in CSS px, test that covers it
+    PROG = [
+        ("UC03", "Place an Order", "523C0007", [
+            ("uc03-1-choose-hub", "Choose a hub", "selectHub(hubId)", "uc03_1_choose_hub", 700, None),
+            ("uc03-2-hub-busy", "Hub is busy: quieter hubs", "selectHub(hubId) when the load is 100% or more", "uc03_2_hub_busy", 700, None),
+            ("uc03-3-order-form", "Order form", "enterOrderDetails(items, addressId, voucherCode, paymentMethod)", "uc03_3_order_form", 900, None),
+            ("uc03-4-price", "Confirm: the full price", "the system's answer with the full price", "uc03_4_price_quote", 700, None),
+            ("uc03-5-receipt", "Receipt and tracking", "confirmOrder() and its answer, order Placed", "uc03_5_receipt", 800, None)]),
+        ("UC15", "Manage Vouchers", "523C0007", [
+            ("uc15-1-voucher-list", "Voucher list", "listVouchers(statusFilter)", "uc15_1_voucher_list", 700, None),
+            ("uc15-2-voucher-form", "New voucher form", "createVoucher(code, description, type, value, maxDiscount, minOrderValue, startDate, endDate, usageLimit)", "uc15_2_voucher_form", 800, None),
+            ("uc15-3-voucher-form-errors", "Form with validation errors", "createVoucher(…) when the data is invalid", None, 800, "TC-15-02"),
+            ("uc15-4-voucher-edit-active", "Edit an Active voucher: terms locked", "updateVoucher(voucherId, description, endDate, usageLimit)", None, 800, "TC-15-05"),
+            ("uc15-5-voucher-details-draft", "Details of a Draft: Edit, Activate, Delete", "activateVoucher(id), deleteVoucher(id)", "uc15_3_voucher_details", 700, None),
+            ("uc15-6-voucher-details-active", "Details of an Active voucher: Edit, Deactivate", "deactivateVoucher(id)", None, 700, "TC-15-06 and TC-15-07")]),
+        ("UC10", "Deliver an Order", "523C0001", [
+            ("uc10-1-shipper-board", "Shipper board", "viewReadyOrders(), acceptOrder(orderId), pickUp(deliveryId), reportFailure(id, reason)", "uc10_1_shipper_board", 700, None),
+            ("uc10-2-confirm-delivery", "Confirm delivery: enter the cash", "confirmDelivered(deliveryId, cashCollected)", "uc10_2_confirm_delivery", 700, None),
+            ("uc10-3-wrong-cash", "Wrong cash amount refused", "confirmDelivered(…) when the cash differs from the total", None, 700, "TC-10-06")]),
+        ("UC16", "Produce Management Reports", "523C0001", [
+            ("uc16-1-reports", "Management reports", "requestReports(fromDate, toDate, hubId)", "uc16_1_reports", 900, None)]),
+    ]
+    n_screen = 0
+    for code, name, sid, screens in PROG:
+        r.label(f"{code} {name} (author {sid}): {len(screens)} screen{'s' if len(screens) > 1 else ''}")
+        for k, (scr, title, ssd, shot, cap, test) in enumerate(screens, 1):
+            n_screen += 1
+            r.p(f"**{code} · screen {k}: {title}.** Answers: {ssd}.", size=9.5, after=2, keep=True)
+            r.figure(pair(scr), f"{code} screen {k}, {title}: level 1 sketch (left) and level 2 wireframe (right).", max_height_cm=8.5)
+            r.figure(prog_dir / f"{scr}_mockup.png", f"{code} screen {k}, {title}: level 3 colour mock-up.", max_height_cm=8.5)
+            if shot:
+                r.figure(proto(shot, cap, scr), f"{code} screen {k}, {title}: level 4 working prototype.", max_height_cm=8.5)
+            else:
+                r.p(f"Level 4 (prototype): this state is produced by the application and checked by test {test}; no screenshot was taken.", size=9, italic=True, color="5B6472", after=8)
+    r.label("From the SSD messages to the screens")
     for n, code, name, sid, sname in UCS:
-        r.label(f"{code} {name} (author {sid})")
+        r.p(f"**{code} {name} (author {sid})**", after=2, keep=True)
         r.table(["SSD message", "UI element", "Screen"], [list(x) for x in C.UI_MAP[code]], [5, 8.5, 3], size=8.5)
-        for msg, ui, shot in C.UI_MAP[code]:
-            r.figure(UI / f"{shot}.png", f"{code} prototype screen: {ui.split(':')[0]}.", max_height_cm=11)
     r.p("Prototype link: run the application locally (see 5.2) and open http://localhost:5080.")
     r.h(3, "4.3.4 SQL Code")
     r.label("i. Create database")
