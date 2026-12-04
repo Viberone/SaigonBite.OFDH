@@ -1,0 +1,43 @@
+/* Low-fidelity looks for the UI progression (sketch, wireframe), applied on top of the mock-up HTML by render_ui_progression.js.
+   body.wire   = grey boxes, no colour, no shadows, plain font
+   body.sketch = wireframe + hand-drawn font, pencil lines and a small wobble (the SVG filter #wobble is added by the script) */
+body.wire, body.sketch { background: #FFFFFF; }
+body.wire .screen, body.sketch .screen { background: #FFFFFF; border: 1px solid #888888; border-radius: 0; }
+body.wire .main, body.sketch .main { background: #FFFFFF; }
+body.wire *, body.sketch * { box-shadow: none !important; text-shadow: none !important; }
+body.wire .nav, body.sketch .nav { background: #E3E3E3 !important; color: #333333 !important; }
+body.wire .nav *, body.sketch .nav * { color: #333333 !important; border-color: #777777 !important; }
+body.wire h1, body.wire h2, body.wire h3, body.sketch h1, body.sketch h2, body.sketch h3 { color: #333333 !important; }
+body.wire, body.wire .screen * { font-family: Arial, Helvetica, sans-serif; color: #444444; }
+body.wire .card, body.sketch .card { background: #FFFFFF !important; border: 1px solid #888888; border-radius: 0 !important; }
+body.wire .input, body.sketch .input { background: #FFFFFF !important; border: 1px solid #888888; border-radius: 0 !important; color: #666666 !important; }
+body.wire .input.ro, body.sketch .input.ro { background: #EDEDED !important; }
+body.wire .btn, body.sketch .btn { border: 1px solid #555555 !important; border-radius: 0 !important; background: #FFFFFF !important; color: #333333 !important; }
+body.wire .btn.accent, body.wire .btn.primary, body.sketch .btn.accent, body.sketch .btn.primary { background: #CFCFCF !important; font-weight: 700; }
+body.wire .badge, body.sketch .badge { background: #FFFFFF !important; color: #444444 !important; border: 1px solid #777777; border-radius: 0 !important; }
+body.wire .alert, body.sketch .alert { background: #F2F2F2 !important; color: #444444 !important; border: 1px dashed #888888; border-radius: 0 !important; }
+body.wire table.t th, body.sketch table.t th { color: #333333 !important; border-bottom: 2px solid #777777; }
+body.wire table.t td, body.sketch table.t td { border-bottom: 1px solid #BBBBBB; }
+body.wire .chip, body.sketch .chip { border: 1px solid #777777 !important; color: #444444 !important; background: #FFFFFF !important; border-radius: 0 !important; }
+body.wire .chip.on, body.sketch .chip.on { background: #CFCFCF !important; }
+body.wire .steps .s, body.sketch .steps .s { background: #FFFFFF !important; border: 1px solid #777777 !important; color: #444444 !important; border-radius: 0 !important; }
+body.wire .steps .s.on, body.sketch .steps .s.on { background: #CFCFCF !important; }
+body.wire .price .row.green, body.wire .price .row.red, body.sketch .price .row.green, body.sketch .price .row.red { color: #444444 !important; }
+body.wire .dot, body.sketch .dot { border-color: #777777 !important; }
+body.wire .dot.on, body.sketch .dot.on { border-color: #555555 !important; background: #FFFFFF; }
+body.wire .kpi .v, body.sketch .kpi .v { color: #333333 !important; }
+body.wire .small, body.wire .sub, body.wire .muted, body.wire .uc, body.sketch .small, body.sketch .sub, body.sketch .muted, body.sketch .uc { color: #777777 !important; }
+body.wire .foot, body.sketch .foot { display: none; }
+body.wire a, body.wire [style*="color:#1D5FA8"], body.sketch [style*="color:#1D5FA8"] { color: #444444 !important; }
+
+body.sketch .screen * { font-family: "Segoe Print", "Ink Free", "Comic Sans MS", cursive !important; color: #2F3542 !important; }
+body.sketch .screen { border: 2px solid #2F3542; }
+body.sketch .card, body.sketch .input, body.sketch .btn, body.sketch .badge, body.sketch .alert, body.sketch .chip, body.sketch .steps .s { border-width: 2px !important; border-color: #2F3542 !important; }
+body.sketch .btn.accent, body.sketch .btn.primary { background: #F4F4F4 !important; }
+body.sketch .input.ro { background: #FFFFFF !important; border-style: dashed !important; }
+body.sketch table.t td { border-bottom: 1px dashed #8A8F99; }
+body.sketch .nav { background: #FFFFFF !important; border-bottom: 2px solid #2F3542; }
+body.sketch .screen { filter: url(#wobble); }
+body.sketch h1.t { font-size: 28px; }
+body.sketch .main { font-size: 14px; }
+body.sketch .price .total { border-top: 2px solid #2F3542; }
