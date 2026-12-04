@@ -93,7 +93,7 @@ Links
   main line : master (default branch); features are developed on short branches and merged with a
               merge commit so that the branch history stays visible.
   Branches of the final delivery (all merged into master):
-      chore/readme-and-tracking  Readme rewrite, test results, demo task tracker
+      chore/readme-and-tracking  Readme rewrite, .gitignore, demo task tracker
       feature/ui-progression     sketch, wireframe, mock-up and prototype screens of the four use cases
       feature/figma-mockups      HTML mock-ups for Figma, with their build script
       docs/part2-report          report content, scripts and the rebuilt report files
