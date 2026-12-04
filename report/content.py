@@ -11,12 +11,12 @@ APPROVAL = [
     ("Client Q&A (role-play, see 1.4.2): the busy and quiet thresholds and the distance fee are confirmed; distance is billed per started kilometre; "
      "a customer may use each voucher only once; cancellation only while the order is Placed.",
      "Rule values moved into the business_rule table (risk R1); A04 and A06 updated; new assumption A16; the pricing code and the tests follow the confirmed rules."),
-    ("Part 1 review: the swim-lane business process diagram was too detailed and hard to read.",
+    ("Team review of Part 1: the swim-lane business process diagram was too detailed and hard to read.",
      "Redrawn with five lanes and four decisions (Figure 4); the Payment Gateway is now an external system used by the Platform lane."),
-    ("Part 1 review: two-week iterations do not fit the course calendar.",
-     "Iterations 2 to 6 shortened to about one week each (Gantt chart, Figure 2); scope kept to four main use cases."),
-    ("Part 1 review: the AI usage log listed one big request instead of separate uses.",
+    ("Team review of Part 1: the AI usage log listed one big request instead of separate uses.",
      "Appendix 5 now has one row per use of the AI tool."),
+    ("[Team: the lecturer's feedback on Part 1, when received]",
+     "[Team: what we changed and where]"),
 ]
 
 TEAM_ROLES = [
