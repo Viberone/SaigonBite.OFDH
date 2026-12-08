@@ -16,7 +16,7 @@ Team F6
 Links
   GitHub repository : https://github.com/Viberone/SaigonBite.OFDH      (release tag v1.0-part2: to be created by the team)
   Figma prototype   : https://www.figma.com/design/omwXkYCDtU3yOn3mJifQCd/RAD_FINAL?node-id=0-1&t=Ho4jgDBLZETiU4JI-1
-  Part 3 video      : not recorded yet (Part 3 is presented separately)
+  Part 3 video      : https://youtu.be/iKK8mBB2Jaw
 
 2. THE FOUR USE CASES IN THE SYSTEM
 -----------------------------------
